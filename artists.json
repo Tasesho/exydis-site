@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "nombre": "Nombre del Grupo 1",
+    "descripcion": "Descripción del grupo próximamente.",
+    "imagen": "assets/placeholder.png",
+    "releases": [
+      {"titulo": "Próximamente", "año": "—", "id_tienda": "—"}
+    ],
+
+    "links": {
+        "soundcloud": "",
+        "spotify": "",
+        "instagram": "",
+        "x": ""
+    }
+  },
+  {
+    "id": 2,
+    "nombre": "Nombre del Grupo 2",
+    "descripcion": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "imagen": "assets/placeholder.png",
+    "releases": [
+      {"titulo": "Próximamente", "año": "—", "id_tienda": "—"}
+    ],
+    "links": {
+        "soundcloud": "",
+        "spotify": "",
+        "instagram": "",
+        "x": ""
+    }
+  }
+]

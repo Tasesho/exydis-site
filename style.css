@@ -1,0 +1,437 @@
+/* ==========================================
+   1. ROOT & GENERAL
+   ========================================== */
+
+html{
+    overflow-y:scroll
+}
+
+:root {
+    --bg-color: #050505;
+    --bg-header: #0a0a0a; 
+    --text-color: #fafafa;
+    --accent-color: #fafafa; 
+    --border-dim: 1px solid rgba(255,255,255,0.1);
+}
+
+@font-face {
+    font-family: 'fuente1'; /* El nombre que tú quieras darle */
+    src: url('assets/fonts/AlteHaasGroteskRegular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'fuente2'; /* El nombre que tú quieras darle */
+    src: url('assets/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'fuente1';
+    margin: 0;
+    display: flex;
+    flex-direction: column; 
+    height: 100vh;
+}
+
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tab-content {
+    
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.tab-content.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   2. NAVIGATOR (HEADER)
+   ========================================== */
+.tab-bar {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    background-color: var(--bg-header);
+    border-bottom: var(--border-dim);
+    padding: 0 2rem;
+    height: 70px;
+}
+
+.nav-logo {
+    height: 45px;
+    width: auto;
+    cursor:pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+    filter:drop-shadow(0 0 8px var(--accent-color));
+}
+
+.header-right {
+    font-family: 'fuente2';
+    display: flex;
+    height: 100%;
+}
+
+.tab-btn, .nav-link {
+    background: transparent;
+    border: none;
+    color: #666;
+    padding: 0 1.5rem;
+    cursor: pointer;
+    font-family: 'fuente2', sans-serif;
+    text-transform: lowercase;
+    font-weight: bold;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active, .nav-link.active {
+    color: var(--text-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* ==========================================
+   3. SECCIÓN INICIO
+   ========================================== */
+
+#inicio.tab-content{
+    transform: none !important;
+    transition: opacity 0.5s ease;
+}
+
+#inicio.tab-content.show {
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-top: 15vh;
+    padding: 60px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.main-logo {
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+    display: block;
+    margin:auto;
+    opacity: 0.9;
+    transition: all 0.8s ease-in-out;
+}
+
+.description {
+    margin-top: 30px;
+    max-width: 400px;
+    font-size: 1rem;
+    color: #888;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.demo-call {
+    font-family: 'fuente2';
+    margin-top: 40px;
+    font-size: 0.75rem;
+    color: #555;
+    text-transform: uppercase; 
+    letter-spacing: 3px;
+}
+
+.here-link {
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================
+   4. SECCIÓN ARTISTAS
+   ========================================== */
+.artist-slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.artist-slide {
+    display: none;
+    opacity: 0;
+    transform: translateX(30px); 
+    transition: opacity 0.4s ease, transform 0.4s ease; 
+    gap: 4rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.artist-slide.active {
+    display: flex;
+    opacity: 1;
+    transform: translateX(0); 
+}
+
+.artist-image img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    background-color: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.artist-info {
+    text-align: center; /* Cambiado a center para alinear todo */
+    min-width: 300px;
+}
+
+.artist-info h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.artist-links {
+    display: flex;
+    justify-content: center; /* CENTRA LOS ICONOS */
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px; 
+    text-decoration: none;
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    text-transform: lowercase;
+    transition: all 0.3s ease;
+}
+
+.link-btn:hover {
+    background-color: var(--accent-color);
+    color: #000;
+    border-color: var(--accent-color);
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-color); 
+    transition: fill 0.3s ease;
+}
+
+.releases h3 {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 2rem;
+    letter-spacing: 3px;
+}
+
+.releases ul {
+    list-style: none;
+    padding: 0;
+}
+
+.releases ul li {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.release-id {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin-left: 10px;
+    letter-spacing: 1px;
+}
+
+.slider-controls {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.arrow-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.arrow-btn:hover { color: var(--accent-color); }
+
+.counter {
+    font-size: 0.9rem;
+    color: #444;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   5. SECCIÓN CONTACTO
+   ========================================== */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between; 
+    width: 100%;
+    max-width: 800px;
+}
+
+.contact-main {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.label {
+    display: block;
+    font-size: 0.7rem;
+    color: #555;
+    letter-spacing: 3px;
+    margin-bottom: 0.5rem;
+}
+
+.contact-link {
+    font-size: 1.8rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--accent-color);
+    padding-left: 10px; 
+}
+
+.contact-socials {
+    display: flex;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: lowercase;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+}
+
+.social-btn:hover {
+    color: var(--text-color);
+    border-color: var(--accent-color);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.site-footer {
+    margin-top: auto;
+    padding-bottom: 2rem;
+}
+
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border-dim);
+    margin-bottom: 1.5rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+.dev-link {
+    color: #888;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.dev-link:hover {
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--accent-color);
+}
+
+/* ==========================================
+   6. SECCIÓN TIENDA (Placeholder)
+   ========================================== */
+/* Aquí puedes añadir los estilos de la tienda cuando los tengas */
+
+/* ==========================================
+   7. SECCIÓN MÓVILES (MEDIA QUERIES)
+   ========================================== */
+@media (max-width: 768px) {
+    .tab-content {
+        padding: 20px;
+    }
+
+    .artist-slide {
+        flex-direction: column; 
+        gap: 30px;
+        text-align: center;
+    }
+
+    .artist-image img {
+        width: 80%; /* Aumentado un poco para móviles */
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    .artist-info {
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    .artist-info h2 {
+        font-size: 2rem; 
+    }
+    
+    .contact-link {
+        font-size: 1.2rem;
+    }
+}
